@@ -4,11 +4,25 @@
 package org.example;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        Puppy puppy = new Puppy();
+        Kitty kitty = new Kitty();
+        PygmyMarmoset marmoset = new PygmyMarmoset();
+
+        QueueTees queue = new QueueTees(10);
+
+        System.out.println("Initial size of cuties: " + queue.size());
+
+        queue.enqueue(puppy);
+        queue.enqueue(kitty);
+        queue.enqueue(marmoset);
+
+        System.out.println("Size after enqueuing: " + queue.size());
+
+        System.out.println("Cutie 1: " + queue.dequeue().description());
+        System.out.println("Cutie 2: " + queue.dequeue().description());
+        System.out.println("Cutie 3: " + queue.dequeue().description());
+
+        System.out.println("Final size for cuties: " + queue.size());
     }
 }
